@@ -12,6 +12,15 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    signingConfigs {
+    create("release") {
+        storeFile = System.getenv("KEYSTORE_FILE")?.let { file(it) }
+        storePassword = System.getenv("KEYSTORE_PASSWORD")
+        keyAlias = "prism"
+        keyPassword = System.getenv("KEYSTORE_PASSWORD")
+    }
+}
+
     buildTypes {
         debug {
             // R8 + non-debuggable keeps Compose small and smooth; still signed with the debug key.
@@ -20,6 +29,12 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
+             release {
+         isMinifyEnabled = true
+         isShrinkResources = true
+         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+         signingConfig = signingConfigs.getByName("release")
+     }
     }
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
